@@ -344,6 +344,15 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     enabled?: bool|Param, // Resolved at compile time // Default: true
  *     with_constructor_extractor?: bool|Param, // Registers the constructor extractor. // Resolved at compile time // Default: true
  * }
+ * @psalm-type UidConfig = bool|array{
+ *     enabled?: bool|Param, // Resolved at compile time // Default: true
+ *     default_uuid_version?: 7|6|4|1|Param, // Default: 7
+ *     name_based_uuid_version?: 5|3|Param, // Default: 5
+ *     name_based_uuid_namespace?: scalar|Param|null,
+ *     time_based_uuid_version?: 7|6|1|Param, // Default: 7
+ *     time_based_uuid_node?: scalar|Param|null,
+ *     uuid47_secret?: scalar|Param|null, // A high-entropy secret used by the "uuid47_transformer" service. Defaults to the "kernel.secret" parameter; the service is not registered when neither is defined. // Default: null
+ * }
  * @psalm-type AssetMapperConfig = bool|array{
  *     enabled?: bool|Param, // Resolved at compile time // Default: true
  *     paths?: Param|string|array<string, scalar|Param|null>,
@@ -650,7 +659,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     mailer?: MailerConfig,
  *     notifier?: NotifierConfig,
  *     rate_limiter?: mixed,
- *     uid?: mixed,
+ *     uid?: UidConfig,
  *     html_sanitizer?: mixed,
  *     webhook?: mixed,
  *     remote_event?: mixed,
@@ -1164,7 +1173,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         enabled?: bool|Param, // Resolved at compile time // Default: false
  *     },
  *     html?: bool|array{
- *         enabled?: bool|Param, // Resolved at compile time // Default: false
+ *         enabled?: bool|Param, // Resolved at compile time // Default: true
  *     },
  *     markdown?: bool|array{
  *         enabled?: bool|Param, // Resolved at compile time // Default: false
@@ -1846,6 +1855,17 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         db_driver?: scalar|Param|null, // Default: null
  *     }>,
  * }
+ * @psalm-type TwigComponentConfig = array{
+ *     defaults?: array<string, Param|string|array{ // Default: []
+ *         template_directory?: scalar|Param|null, // Default: "components"
+ *         name_prefix?: scalar|Param|null, // Default: ""
+ *     }>,
+ *     anonymous_template_directory?: scalar|Param|null, // Defaults to `components`
+ *     profiler?: bool|array{ // Enables the profiler for Twig Component
+ *         enabled?: bool|Param, // Default: "%kernel.debug%"
+ *         collect_components?: bool|Param, // Collect components instances // Default: true
+ *     },
+ * }
  * @psalm-type ConfigType = array{
  *     imports?: ImportsConfig,
  *     parameters?: ParametersConfig,
@@ -1861,6 +1881,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     type_info?: TypeInfoConfig,
  *     property_access?: PropertyAccessConfig,
  *     property_info?: PropertyInfoConfig,
+ *     uid?: UidConfig,
  *     asset_mapper?: AssetMapperConfig,
  *     http_client?: HttpClientConfig,
  *     mailer?: MailerConfig,
@@ -1875,6 +1896,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     security?: SecurityConfig,
  *     monolog?: MonologConfig,
  *     vich_uploader?: VichUploaderConfig,
+ *     twig_component?: TwigComponentConfig,
  *     "when@dev"?: array{
  *         imports?: ImportsConfig,
  *         parameters?: ParametersConfig,
@@ -1890,6 +1912,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         type_info?: TypeInfoConfig,
  *         property_access?: PropertyAccessConfig,
  *         property_info?: PropertyInfoConfig,
+ *         uid?: UidConfig,
  *         asset_mapper?: AssetMapperConfig,
  *         http_client?: HttpClientConfig,
  *         mailer?: MailerConfig,
@@ -1907,6 +1930,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         monolog?: MonologConfig,
  *         maker?: MakerConfig,
  *         vich_uploader?: VichUploaderConfig,
+ *         twig_component?: TwigComponentConfig,
  *     },
  *     "when@prod"?: array{
  *         imports?: ImportsConfig,
@@ -1923,6 +1947,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         type_info?: TypeInfoConfig,
  *         property_access?: PropertyAccessConfig,
  *         property_info?: PropertyInfoConfig,
+ *         uid?: UidConfig,
  *         asset_mapper?: AssetMapperConfig,
  *         http_client?: HttpClientConfig,
  *         mailer?: MailerConfig,
@@ -1937,6 +1962,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         security?: SecurityConfig,
  *         monolog?: MonologConfig,
  *         vich_uploader?: VichUploaderConfig,
+ *         twig_component?: TwigComponentConfig,
  *     },
  *     "when@test"?: array{
  *         imports?: ImportsConfig,
@@ -1953,6 +1979,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         type_info?: TypeInfoConfig,
  *         property_access?: PropertyAccessConfig,
  *         property_info?: PropertyInfoConfig,
+ *         uid?: UidConfig,
  *         asset_mapper?: AssetMapperConfig,
  *         http_client?: HttpClientConfig,
  *         mailer?: MailerConfig,
@@ -1968,6 +1995,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         security?: SecurityConfig,
  *         monolog?: MonologConfig,
  *         vich_uploader?: VichUploaderConfig,
+ *         twig_component?: TwigComponentConfig,
  *     },
  *     ...<string, ExtensionType|array{ // extra keys must follow the when@%env% pattern or match an extension alias
  *         imports?: ImportsConfig,

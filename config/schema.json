@@ -3087,7 +3087,7 @@
                         "$ref": "#/$defs/types/variable"
                     },
                     "uid": {
-                        "$ref": "#/$defs/types/variable"
+                        "$ref": "#/$defs/nodes/uid"
                     },
                     "html_sanitizer": {
                         "$ref": "#/$defs/types/variable"
@@ -10595,6 +10595,71 @@
                 },
                 "additionalProperties": false
             },
+            "twig_component": {
+                "$ref": "#/$defs/types/object_null",
+                "properties": {
+                    "defaults": {
+                        "$ref": "#/$defs/types/object_null",
+                        "additionalProperties": {
+                            "anyOf": [
+                                {
+                                    "$ref": "#/$defs/types/object_null",
+                                    "properties": {
+                                        "template_directory": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": "components"
+                                        },
+                                        "name_prefix": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": ""
+                                        }
+                                    },
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": [
+                                        "string"
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "anonymous_template_directory": {
+                        "$ref": "#/$defs/types/scalar",
+                        "description": "Defaults to `components`"
+                    },
+                    "profiler": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": "%kernel.debug%"
+                                    },
+                                    "collect_components": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": true,
+                                        "description": "Collect components instances"
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": "%kernel.debug%",
+                            "collect_components": true
+                        },
+                        "description": "Enables the profiler for Twig Component"
+                    }
+                },
+                "additionalProperties": false
+            },
             "twig_extra": {
                 "$ref": "#/$defs/types/object_null",
                 "properties": {
@@ -10627,7 +10692,7 @@
                                 "properties": {
                                     "enabled": {
                                         "$ref": "#/$defs/types/boolean",
-                                        "default": false
+                                        "default": true
                                     }
                                 },
                                 "additionalProperties": false
@@ -10639,7 +10704,7 @@
                             }
                         ],
                         "default": {
-                            "enabled": false
+                            "enabled": true
                         }
                     },
                     "markdown": {
@@ -10893,6 +10958,88 @@
                 "default": {
                     "enabled": true,
                     "aliases": []
+                }
+            },
+            "uid": {
+                "anyOf": [
+                    {
+                        "$ref": "#/$defs/types/object_null",
+                        "properties": {
+                            "enabled": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": true
+                            },
+                            "default_uuid_version": {
+                                "anyOf": [
+                                    {
+                                        "enum": [
+                                            7,
+                                            6,
+                                            4,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/param"
+                                    }
+                                ],
+                                "default": 7
+                            },
+                            "name_based_uuid_version": {
+                                "anyOf": [
+                                    {
+                                        "enum": [
+                                            5,
+                                            3
+                                        ]
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/param"
+                                    }
+                                ],
+                                "default": 5
+                            },
+                            "name_based_uuid_namespace": {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            "time_based_uuid_version": {
+                                "anyOf": [
+                                    {
+                                        "enum": [
+                                            7,
+                                            6,
+                                            1
+                                        ]
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/param"
+                                    }
+                                ],
+                                "default": 7
+                            },
+                            "time_based_uuid_node": {
+                                "$ref": "#/$defs/types/scalar"
+                            },
+                            "uuid47_secret": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": null,
+                                "description": "A high-entropy secret used by the \"uuid47_transformer\" service. Defaults to the \"kernel.secret\" parameter; the service is not registered when neither is defined."
+                            }
+                        },
+                        "additionalProperties": false
+                    },
+                    {
+                        "type": [
+                            "boolean"
+                        ]
+                    }
+                ],
+                "default": {
+                    "enabled": true,
+                    "default_uuid_version": 7,
+                    "name_based_uuid_version": 5,
+                    "time_based_uuid_version": 7,
+                    "uuid47_secret": null
                 }
             },
             "validation": {
@@ -11436,11 +11583,17 @@
         "twig": {
             "$ref": "#/$defs/nodes/twig"
         },
+        "twig_component": {
+            "$ref": "#/$defs/nodes/twig_component"
+        },
         "twig_extra": {
             "$ref": "#/$defs/nodes/twig_extra"
         },
         "type_info": {
             "$ref": "#/$defs/nodes/type_info"
+        },
+        "uid": {
+            "$ref": "#/$defs/nodes/uid"
         },
         "validation": {
             "$ref": "#/$defs/nodes/validation"
@@ -11523,11 +11676,17 @@
                 "twig": {
                     "$ref": "#/$defs/nodes/twig"
                 },
+                "twig_component": {
+                    "$ref": "#/$defs/nodes/twig_component"
+                },
                 "twig_extra": {
                     "$ref": "#/$defs/nodes/twig_extra"
                 },
                 "type_info": {
                     "$ref": "#/$defs/nodes/type_info"
+                },
+                "uid": {
+                    "$ref": "#/$defs/nodes/uid"
                 },
                 "validation": {
                     "$ref": "#/$defs/nodes/validation"
@@ -11610,11 +11769,17 @@
                 "twig": {
                     "$ref": "#/$defs/nodes/twig"
                 },
+                "twig_component": {
+                    "$ref": "#/$defs/nodes/twig_component"
+                },
                 "twig_extra": {
                     "$ref": "#/$defs/nodes/twig_extra"
                 },
                 "type_info": {
                     "$ref": "#/$defs/nodes/type_info"
+                },
+                "uid": {
+                    "$ref": "#/$defs/nodes/uid"
                 },
                 "validation": {
                     "$ref": "#/$defs/nodes/validation"
@@ -11696,11 +11861,17 @@
                 "twig": {
                     "$ref": "#/$defs/nodes/twig"
                 },
+                "twig_component": {
+                    "$ref": "#/$defs/nodes/twig_component"
+                },
                 "twig_extra": {
                     "$ref": "#/$defs/nodes/twig_extra"
                 },
                 "type_info": {
                     "$ref": "#/$defs/nodes/type_info"
+                },
+                "uid": {
+                    "$ref": "#/$defs/nodes/uid"
                 },
                 "validation": {
                     "$ref": "#/$defs/nodes/validation"
