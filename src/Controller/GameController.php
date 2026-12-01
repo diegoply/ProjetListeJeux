@@ -18,4 +18,18 @@ class GameController extends AbstractController
             'games' => $games,
         ]);
     }
+
+    #[Route('/jeux/{id}', name: 'app_game_show', requirements: ['id' => '\d+'])]
+    public function show(int $id, GameRepository $gameRepository): Response
+    {
+        $game = $gameRepository->find($id);
+
+        if (!$game) {
+            throw $this->createNotFoundException('Jeu introuvable.');
+        }
+
+        return $this->render('game/show.html.twig', [
+            'game' => $game,
+        ]);
+        }
 }
