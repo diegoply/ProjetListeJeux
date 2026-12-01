@@ -4,7 +4,11 @@ namespace App\Entity;
 
 use App\Repository\GameImageRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\HttpFoundation\File\File;
+use Vich\UploaderBundle\Mapping\Attribute\Uploadable;
+use Vich\UploaderBundle\Mapping\Attribute\UploadableField;
 
+#[Uploadable]
 #[ORM\Entity(repositoryClass: GameImageRepository::class)]
 class GameImage
 {
@@ -15,6 +19,8 @@ class GameImage
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $imageName = null;
+    #[UploadableField(mapping: 'game_images', fileNameProperty: 'imageName')]
+    private ?File $imageFile = null;
 
     #[ORM\Column]
     private ?\DateTimeImmutable $createdAt = null;
@@ -38,6 +44,19 @@ class GameImage
         $this->imageName = $imageName;
 
         return $this;
+    }
+    public function getImageFile(): ?File
+    {
+        return $this->imageFile;
+    }
+
+    public function setImageFile(?File $imageFile): void
+    {
+        $this->imageFile = $imageFile;
+
+        if ($imageFile !== null) {
+        $this->createdAt = new \DateTimeImmutable();
+        }
     }
 
     public function getCreatedAt(): ?\DateTimeImmutable

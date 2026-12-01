@@ -7,7 +7,11 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\HttpFoundation\File\File;
+use Vich\UploaderBundle\Mapping\Attribute\Uploadable;
+use Vich\UploaderBundle\Mapping\Attribute\UploadableField;
 
+#[Uploadable]
 #[ORM\Entity(repositoryClass: GameRepository::class)]
 class Game
 {
@@ -24,6 +28,8 @@ class Game
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $coverName = null;
+    #[UploadableField(mapping: 'game_covers', fileNameProperty: 'coverName')]
+    private ?File $coverFile = null;
 
     #[ORM\Column]
     private ?\DateTimeImmutable $createdAt = null;
@@ -63,6 +69,7 @@ class Game
     {
         $this->images = new ArrayCollection();
         $this->wishlistItems = new ArrayCollection();
+        $this->createdAt = new \DateTimeImmutable();
     }
 
     public function getId(): ?int
@@ -104,6 +111,20 @@ class Game
         $this->coverName = $coverName;
 
         return $this;
+    }
+
+    public function getCoverFile(): ?File
+    {
+        return $this->coverFile;
+    }
+
+    public function setCoverFile(?File $coverFile): void
+    {
+        $this->coverFile = $coverFile;
+
+        if ($coverFile !== null) {
+        $this->updatedAt = new \DateTimeImmutable();
+        }
     }
 
     public function getCreatedAt(): ?\DateTimeImmutable
