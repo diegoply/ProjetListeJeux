@@ -5,6 +5,12 @@ namespace App\Entity;
 use App\Repository\WishlistItemRepository;
 use Doctrine\ORM\Mapping as ORM;
 
+
+#[ORM\UniqueConstraint(
+    name: 'unique_user_game',
+    columns: ['user_id', 'game_id']
+)]
+
 #[ORM\Entity(repositoryClass: WishlistItemRepository::class)]
 class WishlistItem
 {
@@ -21,6 +27,14 @@ class WishlistItem
 
     #[ORM\Column(length: 30)]
     private ?string $status = null;
+
+    #[ORM\ManyToOne(inversedBy: 'wishlistItems')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?User $user = null;
+
+    #[ORM\ManyToOne(inversedBy: 'wishlistItems')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Game $game = null;
 
     public function getId(): ?int
     {
@@ -59,6 +73,30 @@ class WishlistItem
     public function setStatus(string $status): static
     {
         $this->status = $status;
+
+        return $this;
+    }
+
+    public function getUser(): ?User
+    {
+        return $this->user;
+    }
+
+    public function setUser(?User $user): static
+    {
+        $this->user = $user;
+
+        return $this;
+    }
+
+    public function getGame(): ?Game
+    {
+        return $this->game;
+    }
+
+    public function setGame(?Game $game): static
+    {
+        $this->game = $game;
 
         return $this;
     }
