@@ -44,11 +44,11 @@
                     Accueil
                 </a>
                     <a href="{{ path('app_game_index') }}" class="mr-5 hover:text-white">Selection de jeux</a>
-                    <a class="mr-5 hover:text-white">Third Link</a>
+                    <a href="{{ path('app_wishlist_index') }}" class="mr-5 hover:text-white">Ma liste de souhaits</a>
                     <a class="mr-5 hover:text-white">Fourth Link</a>
                 </nav>
 
-            <a href="{{ path('app_login') }}"
+            <a href="{{ path('app_login') }}">
                 <button class="inline-flex items-center bg-gray-800 border-0 py-1 px-3 hover:bg-gray-700 rounded text-base mt-4 md:mt-0">
                     Connexion
                     <svg fill="none" stroke="currentColor" stroke-linecap="round"
@@ -59,7 +59,7 @@
                 </button>
             </a>
 
-            <a href="{{ path('app_register') }}"
+            <a href="{{ path('app_register') }}">
                 <button class="inline-flex items-center bg-gray-800 border-0 py-1 px-3 hover:bg-gray-700 rounded text-base mt-4 md:mt-0 ml-3">
                     Inscription
                     <svg fill="none" stroke="currentColor" stroke-linecap="round"
@@ -75,10 +75,29 @@
         </header>
 
         {# CONTENU PRINCIPAL #}
-        <main class="flex-1 w-full">
-            {% block body %}
-            {% endblock %}
-        </main>
+    <main class="flex-1 w-full bg-gray-900">
+
+        {# Notifications Symfony #}
+        <div class="container mx-auto px-5 pt-4">
+
+            {% for message in app.flashes('success') %}
+                <div class="bg-green-600 text-white p-4 rounded-lg mb-4">
+                {{ message }}
+                </div>
+            {% endfor %}
+
+            {% for message in app.flashes('warning') %}
+                <div class="bg-yellow-600 text-white p-4 rounded-lg mb-4">
+                {{ message }}
+                </div>
+            {% endfor %}
+
+        </div>
+
+    {% block body %}
+    {% endblock %}
+
+</main>
 
         {# FOOTER #}
         <footer class="text-gray-400 bg-gray-900 body-font">

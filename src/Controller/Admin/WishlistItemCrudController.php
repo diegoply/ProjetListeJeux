@@ -9,6 +9,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 
+
 class WishlistItemCrudController extends AbstractCrudController
 {
     public static function getEntityFqcn(): string
@@ -18,29 +19,28 @@ class WishlistItemCrudController extends AbstractCrudController
 
     public function configureFields(string $pageName): iterable
     {
-        return [
+         return [
             IdField::new('id')->hideOnForm(),
 
             AssociationField::new('user', 'Utilisateur'),
 
             AssociationField::new('game', 'Jeu'),
 
+            DateTimeField::new('addedAt', 'Date d’ajout'),
+
             ChoiceField::new('priority', 'Priorité')
                 ->setChoices([
-                    'Basse' => 'low',
-                    'Normale' => 'medium',
-                    'Haute' => 'high',
+                    'Basse' => 'basse',
+                    'Normale' => 'normal',
+                    'Haute' => 'haute',
                 ]),
 
             ChoiceField::new('status', 'Statut')
                 ->setChoices([
-                    'À acheter' => 'to_buy',
-                    'En cours' => 'in_progress',
-                    'Terminé' => 'completed',
+                    'À acheter' => 'à acheter',
+                    'En cours' => 'en cours',
+                    'Terminé' => 'terminé',
                 ]),
-
-            DateTimeField::new('addedAt', 'Date d’ajout')
-                ->hideOnForm(),
-    ];
-}
+        ];
+    }
 }

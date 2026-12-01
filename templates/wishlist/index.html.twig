@@ -1,0 +1,185 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ma liste de souhaits{% endblock %}
+
+{% block body %}
+
+<section class="text-gray-400 bg-gray-900 body-font min-h-screen">
+
+    <div class="container px-5 py-24 mx-auto">
+
+        {# En-tête de la page #}
+        <div class="flex flex-col">
+
+            <div class="h-1 bg-gray-800 rounded overflow-hidden">
+                <div class="w-24 h-full bg-green-500"></div>
+            </div>
+
+            <div class="flex flex-wrap sm:flex-row flex-col py-6 mb-12">
+
+                <h1 class="sm:w-2/5 text-white font-medium title-font text-2xl mb-2 sm:mb-0">
+                    Ma liste de souhaits
+                </h1>
+
+                <p class="sm:w-3/5 leading-relaxed text-base sm:pl-10 pl-0">
+                    Retrouvez les jeux que vous souhaitez découvrir et gérez vos priorités.
+                </p>
+
+            </div>
+
+        </div>
+
+        {# Grille des jeux #}
+        <div class="flex flex-wrap sm:-m-4 -mx-4 -mb-10 -mt-4">
+
+            {% for item in wishlistItems %}
+
+                <div class="p-4 md:w-1/3 sm:mb-0 mb-6">
+
+                    {# Jaquette #}
+                    <div class="rounded-lg h-64 overflow-hidden bg-gray-800 flex items-center justify-center">
+
+                        {% if item.game.coverName %}
+
+                            <img
+                                alt="{{ item.game.title }}"
+                                class="object-contain object-center h-full w-full"
+                                src="{{ asset('images/games/' ~ item.game.coverName) }}"
+                            >
+
+                        {% else %}
+
+                            <span class="text-gray-500">
+                                Aucune jaquette disponible
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    {# Informations du jeu #}
+                    <h2 class="text-xl font-medium title-font text-white mt-5">
+                        {{ item.game.title }}
+                    </h2>
+
+                    <p class="text-green-400 text-sm mt-2">
+                        Genre : {{ item.game.genre.name }}
+                    </p>
+
+                    <p class="text-base leading-relaxed mt-2">
+                        Éditeur : {{ item.game.publisher }}
+                    </p>
+
+                    {# Formulaire de modification #}
+                    <form
+                        action="{{ path('app_wishlist_edit', { id: item.id }) }}"
+                        method="POST"
+                        class="mt-5"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="_token"
+                            value="{{ csrf_token('edit_wishlist_' ~ item.id) }}"
+                        >
+
+                        {# Priorité #}
+                        <div class="mb-4">
+
+                            <label class="block text-yellow-400 text-sm mb-2">
+                                Priorité
+                            </label>
+
+                            <select
+                                name="priority"
+                                class="w-full bg-gray-800 text-white rounded p-2 border border-gray-700"
+                            >
+
+                                <option value="basse" {% if item.priority == 'basse' %}selected{% endif %}>
+                                    Basse
+                                </option>
+
+                                <option value="normale" {% if item.priority == 'normale' or item.priority == 'normal' %}selected{% endif %}>
+                                    Normale
+                                </option>
+
+                                <option value="haute" {% if item.priority == 'haute' %}selected{% endif %}>
+                                    Haute
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        {# Statut #}
+                        <div class="mb-4">
+
+                            <label class="block text-blue-400 text-sm mb-2">
+                                Statut
+                            </label>
+
+                            <select
+                                name="status"
+                                class="w-full bg-gray-800 text-white rounded p-2 border border-gray-700"
+                            >
+
+                                <option value="à acheter" {% if item.status == 'à acheter' %}selected{% endif %}>
+                                    À acheter
+                                </option>
+
+                                <option value="en cours" {% if item.status == 'en cours' %}selected{% endif %}>
+                                    En cours
+                                </option>
+
+                                <option value="terminé" {% if item.status == 'terminé' %}selected{% endif %}>
+                                    Terminé
+                                </option>
+
+                                <option value="abandonné" {% if item.status == 'abandonné' %}selected{% endif %}>
+                                    Abandonné
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        {# Bouton enregistrer #}
+                        <button
+                            type="submit"
+                            class="text-green-400 inline-flex items-center mt-3 hover:text-green-300 transition"
+                        >
+                            Enregistrer
+
+                            <svg
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                class="w-4 h-4 ml-2"
+                                viewBox="0 0 24 24"
+                            >
+                                <path d="M5 12h14M12 5l7 7-7 7"></path>
+                            </svg>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% else %}
+
+                <p class="text-white text-center w-full py-10">
+                    Votre liste de souhaits est vide.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

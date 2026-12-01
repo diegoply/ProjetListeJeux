@@ -39,9 +39,39 @@
                         {{ game.genre.name }}
                     </p>
 
+                    <p class="text-red-500 mb-4">
+                        {{ game.publisher.name }}
+                    </p>
+
                     <div class="leading-relaxed">
                         {{ game.description|raw }}
                     </div>
+
+                    {% if app.user %}
+
+            <form method="post" action="{{ path('app_wishlist_add', {id: game.id}) }}">
+
+                <input type="hidden" name="_token" value="{{ csrf_token('add_wishlist_' ~ game.id) }}">
+
+                <button
+                    type="submit"
+                    class="mt-6 px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition"
+                >
+                + Ajouter à ma wishlist
+            </button>
+
+            </form>
+
+{% else %}
+
+    <a
+        href="{{ path('app_login') }}"
+        class="inline-block mt-6 px-6 py-3 bg-gray-700 text-white rounded-lg hover:bg-gray-600 transition"
+    >
+        Connectez-vous pour ajouter ce jeu
+    </a>
+
+{% endif %}
 
                 </div>
 
